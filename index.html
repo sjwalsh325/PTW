@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practicing the Way — Our Home Group Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Albert+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pine:#1E3A2F;
+    --pine-soft:#2E5243;
+    --sage:#A8C3B1;
+    --shell:#F7F5EF;
+    --card:#FFFFFF;
+    --amber:#C97F2E;
+    --amber-soft:#F3E4CE;
+    --line:#DFE6DD;
+    --ink:#22302A;
+    --muted:#5C6B62;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Albert Sans',system-ui,sans-serif;
+    background:var(--shell);
+    color:var(--ink);
+    line-height:1.6;
+    font-size:16.5px;
+  }
+  a{color:var(--pine);text-decoration-color:var(--sage);text-underline-offset:3px}
+  a:hover{color:var(--amber)}
+  a:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:3px}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+
+  .eyebrow{
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    font-weight:600;color:var(--amber);
+  }
+  h1,h2,.session-title{font-family:'Instrument Serif',Georgia,serif;font-weight:400;color:var(--pine);line-height:1.15}
+
+  /* Header */
+  header{
+    background:var(--pine);color:#F3F1E9;
+    padding:64px 0 56px;
+    background-image:radial-gradient(ellipse 130% 90% at 50% -20%, #2E5243 0%, #1E3A2F 60%);
+  }
+  header .eyebrow{color:#E4B472}
+  header h1{color:#F7F4EA;font-size:clamp(40px,7vw,60px);margin:14px 0 10px}
+  header h1 em{font-style:italic;color:#E4B472}
+  header p.lede{max-width:56ch;color:#D6DBD2;font-size:17.5px}
+  .header-meta{
+    display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;
+  }
+  .header-meta span{
+    border:1px solid rgba(243,241,233,.3);border-radius:999px;
+    padding:6px 14px;font-size:13.5px;color:#EDEBE0;
+  }
+
+  main{padding:52px 0 30px}
+  section{margin-bottom:56px}
+  h2{font-size:clamp(28px,4.5vw,36px);margin:8px 0 16px}
+  .sub{color:var(--muted);max-width:60ch}
+
+  /* Rhythm cards */
+  .rhythm{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+  .rhythm div{
+    background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px;
+  }
+  .rhythm strong{display:block;font-family:'Instrument Serif',serif;font-weight:400;font-size:21px;color:var(--pine);margin-bottom:4px}
+  .rhythm p{font-size:14px;color:var(--muted)}
+  @media(max-width:560px){.rhythm{grid-template-columns:1fr}}
+
+  /* Checklist */
+  .checklist{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 12px;margin-top:20px}
+  .checklist li{
+    list-style:none;display:flex;gap:12px;padding:10px 0 14px;border-bottom:1px dashed var(--line);
+    align-items:flex-start;font-size:15.5px;
+  }
+  .checklist li:last-child{border-bottom:none}
+  .tick{
+    flex:none;width:22px;height:22px;border:2px solid var(--sage);border-radius:6px;margin-top:2px;
+  }
+
+  /* Fasting band */
+  .fastband{
+    background:linear-gradient(180deg,var(--amber-soft),#FBF3E4);
+    border:1px solid #E8D3B0;border-radius:16px;padding:26px 24px;
+  }
+  .fastband h2{color:#8A5716}
+  .fastband .eyebrow{color:#A4691F}
+  .sunline{
+    display:flex;align-items:center;gap:10px;margin:16px 0 8px;font-size:14px;color:#7A5720;font-weight:600;
+  }
+  .sunline .bar{flex:1;height:3px;border-radius:2px;background:linear-gradient(90deg,#E9C98F,#C97F2E)}
+  .fastband ul{margin:12px 0 0 18px}
+  .fastband li{margin-bottom:8px;font-size:15.5px}
+
+  /* Schedule strip */
+  .strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+  .strip a{
+    text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:12px 12px 10px;display:block;transition:border-color .15s;
+  }
+  .strip a:hover{border-color:var(--amber)}
+  .strip .d{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .strip .t{font-family:'Instrument Serif',serif;font-size:17px;color:var(--pine);line-height:1.25;margin-top:3px}
+  .strip .meal{display:inline-block;margin-top:7px;font-size:11px;font-weight:700;letter-spacing:.06em;
+    color:#8A5716;background:var(--amber-soft);border-radius:999px;padding:2px 9px}
+  @media(max-width:640px){.strip{grid-template-columns:repeat(2,1fr)}}
+
+  /* Session timeline */
+  .timeline{position:relative;margin-top:30px}
+  .timeline::before{
+    content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(var(--sage),var(--pine));
+  }
+  details.session{
+    position:relative;margin:0 0 22px 40px;background:var(--card);
+    border:1px solid var(--line);border-radius:16px;
+  }
+  details.session::before{
+    content:"";position:absolute;left:-36px;top:26px;width:14px;height:14px;border-radius:50%;
+    background:var(--shell);border:3px solid var(--pine);
+  }
+  details.session.meal::before{background:var(--amber);border-color:var(--amber)}
+  details.session[open]{border-color:var(--sage)}
+  summary{
+    list-style:none;cursor:pointer;padding:20px 22px;display:block;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary .date{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+  summary .session-title{font-size:clamp(24px,4vw,30px);margin-top:3px}
+  summary .badges{margin-top:8px;display:flex;gap:8px;flex-wrap:wrap}
+  .badge{font-size:11.5px;font-weight:700;letter-spacing:.05em;border-radius:999px;padding:3px 10px}
+  .badge.fast{background:#E9EFE9;color:var(--pine-soft)}
+  .badge.dinner{background:var(--amber-soft);color:#8A5716}
+  summary .hint{float:right;color:var(--sage);font-size:22px;line-height:1;transition:transform .2s}
+  details[open] summary .hint{transform:rotate(45deg)}
+
+  .session-body{padding:0 22px 22px}
+  .session-body h3{
+    font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);
+    font-weight:700;margin:20px 0 8px;
+  }
+  .session-body p{font-size:15.5px}
+  .verses{margin:4px 0 0 18px}
+  .verses li{margin-bottom:6px;font-size:15px}
+  .verses b{color:var(--pine)}
+
+  .practice{
+    background:#F0F4EF;border-left:3px solid var(--pine);border-radius:0 10px 10px 0;
+    padding:14px 16px;font-size:15.5px;margin-top:6px;
+  }
+
+  .sends{margin-top:6px}
+  .send{
+    display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);align-items:flex-start;
+  }
+  .send:last-child{border-bottom:none}
+  .send .when{
+    flex:none;width:74px;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted);
+    text-transform:uppercase;margin-top:3px;
+  }
+  .send .what{font-size:15px}
+  .send .what a{font-weight:600}
+  .send .len{color:var(--muted);font-size:13.5px}
+
+  .encourage{
+    margin-top:22px;background:var(--pine);color:#EDEBE0;border-radius:12px;padding:18px 20px;
+  }
+  .encourage p{font-size:15.5px}
+  .encourage .who{margin-top:8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#C9B27F}
+  .encourage em{color:#E4B472;font-style:italic}
+
+  /* Footer / deeper */
+  .deeper ul{margin:14px 0 0 18px}
+  .deeper li{margin-bottom:10px;font-size:15.5px}
+  footer{
+    background:var(--pine);color:#C9D3C9;padding:44px 0 56px;margin-top:20px;text-align:center;
+  }
+  footer .verse{font-family:'Instrument Serif',serif;font-size:clamp(22px,4vw,28px);color:#F3F0E6;max-width:34ch;margin:0 auto 10px;line-height:1.4}
+  footer .ref{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#E4B472}
+  footer .small{margin-top:26px;font-size:13px;color:#9FB0A2}
+
+  .now-tag{
+    display:none;font-size:11px;font-weight:800;letter-spacing:.08em;color:#fff;
+    background:var(--amber);border-radius:999px;padding:3px 10px;margin-left:8px;vertical-align:2px;
+  }
+  details.session.current .now-tag{display:inline-block}
+  details.session.past summary .session-title{color:var(--muted)}
+
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto} summary .hint{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Suncoast Church Home Group &middot; July – October 2026</div>
+    <h1>Practicing <em>the Way</em>, together</h1>
+    <p class="lede">Over the past months we've shared our stories. Now we take the next step — eight sessions on what it means to be apprentices of Jesus: to be with him, become like him, and do as he did.</p>
+    <div class="header-meta">
+      <span>Fortnightly Thursdays &middot; 7:00–9:00 pm</span>
+      <span>16 July → 22 October</span>
+      <span>5 couples &middot; one table</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <div class="eyebrow">The rhythm</div>
+    <h2>How each fortnight works</h2>
+    <p class="sub">The course runs on a simple pattern. We're not rushing it — a full fortnight per session means we actually get to live each practice, not just talk about it.</p>
+    <div class="rhythm">
+      <div><strong>Learn</strong><p>We gather Thursday night, watch the session video together, and talk honestly.</p></div>
+      <div><strong>Practice</strong><p>Everyone takes on that session's practice for the fortnight — usually as a couple.</p></div>
+      <div><strong>Reflect</strong><p>We open the next session by sharing how it actually went. This is where the growth happens.</p></div>
+    </div>
+    <p class="sub" style="margin-top:18px">Between gatherings, a few short videos (2–5 minutes each) will land in the group chat — a recap, a story, and a taste of what's next. They're encouragement, not homework.</p>
+  </section>
+
+  <section>
+    <div class="eyebrow">Before we start</div>
+    <h2>Three things this week</h2>
+    <ul class="checklist">
+      <li><span class="tick"></span><span><b>Take the Spiritual Health Reflection</b> (20–30 min, just between you and God) — a free self-check-in on your life with Jesus. We'll retake it in October and see what's changed. <a href="https://www.practicingtheway.org/reflection" target="_blank" rel="noopener">practicingtheway.org/reflection</a></span></li>
+      <li><span class="tick"></span><span><b>Grab the free Companion Guide</b> — create a free account on the Course page and download it (print if you can; it's better off your phone). <a href="https://www.practicingtheway.org/course" target="_blank" rel="noopener">practicingtheway.org/course</a></span></li>
+      <li><span class="tick"></span><span><b>Watch the first fasting video</b> before Thursday 16 July — our first fast day. <a href="https://youtu.be/W-PJjGyKpVo" target="_blank" rel="noopener">To Offer Ourselves to God</a> <span class="len">(32 min)</span>, or start with the <a href="https://youtu.be/FFXNXZPwqsw" target="_blank" rel="noopener">1-minute trailer</a>.</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="fastband">
+      <div class="eyebrow">Sunrise to sundown</div>
+      <h2>Our fasting rhythm</h2>
+      <div class="sunline"><span>&#9728; sunrise</span><span class="bar"></span><span>sundown &#9789;</span></div>
+      <ul>
+        <li><b>Every meeting Thursday is a fast day</b> — sunrise to sundown, water (tea or coffee if you need it). We fast to offer ourselves to God, not to impress each other.</li>
+        <li><b>Once a month we break the fast together</b> over a shared meal at 6:45 pm — <b>16 July, 13 August, 10 September</b>, and a closing feast on <b>22 October</b>. Keep the food simple; the point is the table.</li>
+        <li>On the other fast Thursdays, break your fast at home as a couple at sundown or after the session.</li>
+        <li>If fasting isn't medically wise for you right now (pregnancy, medication, health), adapt freely and without any guilt — talk to Sean or Jen quietly if helpful.</li>
+      </ul>
+      <p style="margin-top:14px;font-size:14.5px;color:#7A5720">The day before each meal night, one session of the four-part <i>Fasting Practice</i> series will come through the chat — we'll cover all four reasons Jesus' people fast: to offer ourselves to God, to grow in holiness, to amplify our prayers, and to stand with the poor.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">At a glance</div>
+    <h2>The eight sessions</h2>
+    <div class="strip">
+      <a href="#s1"><span class="d">16 Jul</span><div class="t">Following Jesus</div><span class="meal">DINNER</span></a>
+      <a href="#s2"><span class="d">30 Jul</span><div class="t">Formation, Pt 1</div></a>
+      <a href="#s3"><span class="d">13 Aug</span><div class="t">Formation, Pt 2</div><span class="meal">DINNER</span></a>
+      <a href="#s4"><span class="d">27 Aug</span><div class="t">The Practices</div></a>
+      <a href="#s5"><span class="d">10 Sep</span><div class="t">Meeting God in Pain</div><span class="meal">DINNER</span></a>
+      <a href="#s6"><span class="d">24 Sep</span><div class="t">Healing from Sin</div></a>
+      <a href="#s7"><span class="d">8 Oct</span><div class="t">A Rule of Life</div></a>
+      <a href="#s8"><span class="d">22 Oct</span><div class="t">Life Together</div><span class="meal">FEAST</span></a>
+    </div>
+  </section>
+
+  <section>
+    <div class="eyebrow">Fortnight by fortnight</div>
+    <h2>The guide</h2>
+    <p class="sub">Tap any session to open it. Each one shows the night itself, the fortnight's practice, the verses we're carrying, and what's coming in the group chat.</p>
+
+    <div class="timeline">
+
+      <!-- SESSION 1 -->
+      <details class="session meal" id="s1" data-start="2026-07-16" data-end="2026-07-29" open>
+        <summary>
+          <span class="hint">+</span>
+          <span class="date">Fortnight 1 &middot; Thu 16 July<span class="now-tag">THIS FORTNIGHT</span></span>
+          <div class="session-title">01 &middot; Following Jesus</div>
+          <div class="badges"><span class="badge fast">FAST DAY</span><span class="badge dinner">DINNER 6:45 PM — we break the fast together</span></div>
+        </summary>
+        <div class="session-body">
+          <p>Two thousand years ago Jesus said, "Follow me." This first session reframes the whole Christian life as apprenticeship — being with Jesus, becoming like him, doing as he did — and invites each of us to take up his yoke afresh.</p>
+          <h3>If you miss the night</h3>
+          <p>Catch up here: <a href="https://youtu.be/Xv_FKBmmMkk" target="_blank" rel="noopener">Session 01: Following Jesus</a> <span class="len">(29 min)</span>, plus your Companion Guide questions.</p>
+          <h3>Verses for the fortnight</h3>
+          <ul class="verses">
+            <li><b>Matthew 11:28–30</b> — "Take my yoke upon you and learn from me."</li>
+            <li><b>Luke 6:40</b> — the fully trained student becomes like the teacher.</li>
+            <li><b>John 15:4–5</b> — abide in me; apart from me you can do nothing.</li>
+          </ul>
+          <h3>The practice</h3>
+          <p class="practice">Begin each morning by offering yourself to Jesus as his apprentice — a simple daily surrender prayer (Session 01 practice in your Guide). Thirty seconds before the day starts is enough.</p>
+          <h3>Coming to the group chat</h3>
+          <div class="sends">
+            <div class="send"><span class="when">Mon 20 Jul</span><span class="what"><a href="https://youtu.be/ID-HrsS6QnE" target="_blank" rel="noopener">What Jesus meant by "follow me"</a> <span class="len">(4 min recap)</span></span></div>
+            <div class="send"><span class="when">Fri 24 Jul</span><span class="what"><a href="https://youtu.be/Wl5Er-GT15U" target="_blank" rel="noopener">Rich Villodas: the eight months that changed his life</a> <span class="len">(2 min)</span></span></div>
+            <div class="send"><span class="when">Mon 27 Jul</span><span class="what"><a href="https://youtu.be/RrOGSIawNCM" target="_blank" rel="noopener">The six forces quietly shaping you right now</a> <span class="len">(5 min — a taste of Session 02)</span></span></div>
+          </div>
+          <div class="encourage">
+            <p>Reading the Bible, praying, church — none of it was ever meant to be the goal. The goal is <em>Jesus himself</em>. This fortnight, don't try harder; just show up to him each morning and let the Teacher set the pace.</p>
+            <p class="who">Fortnight one</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- SESSION 2 -->
+      <details class="session" id="s2" data-start="2026-07-30" data-end="2026-08-12">
+        <summary>
+          <span class="hint">+</span>
+          <span class="date">Fortnight 2 &middot; Thu 30 July<span class="now-tag">THIS FORTNIGHT</span></span>
+          <div class="session-title">02 &middot; Formation, Part 1</div>
+          <div class="badges"><span class="badge fast">FAST DAY — break at home at sundown</span></div>
+        </summary>
+        <div class="session-body">
+          <p>Whether we realise it or not, we are all being formed — by our habits, relationships, stories, environment, time, and experiences. This session names the six forces shaping us, so we can engage our formation on purpose instead of by default.</p>
+          <h3>If you miss the night</h3>
+          <p><a href="https://youtu.be/HqWv92rqbQQ" target="_blank" rel="noopener">Session 02: Formation, Part 1</a> <span class="len">(24 min)</span></p>
+          <h3>Verses for the fortnight</h3>
+          <ul class="verses">
+            <li><b>Romans 12:1–2</b> — don't be conformed to the world's pattern; be transformed.</li>
+            <li><b>Proverbs 4:23</b> — above all else, guard your heart.</li>
+            <li><b>2 Corinthians 3:18</b> — we are being transformed into his image.</li>
+          </ul>
+          <h3>The practice</h3>
+          <p class="practice">Take a "life audit" — an honest inventory of the forces that have formed you, past and present (Session 02 in your Guide). Do it somewhere quiet; bring one insight back to the group.</p>
+          <h3>Coming to the group chat</h3>
+          <div class="sends">
+            <div class="send"><span class="when">Mon 3 Aug</span><span class="what"><a href="https://youtu.be/XL6z8OYKdC8" target="_blank" rel="noopener">Jon Tyson: what New Yorkers teach us about conformity</a> <span class="len">(2 min)</span></span></div>
+            <div class="send"><span class="when">Fri 7 Aug</span><span class="what"><a href="https://youtu.be/rl4AgS2QnNw" target="_blank" rel="noopener">Everyday Apprentice: Family Formation</a> <span class="len">(6 min — one for us as parents)</span></span></div>
+            <div class="send"><span class="when">Mon 10 Aug</span><span class="what"><a href="https://youtu.be/3mBlBdxiPKw" target="_blank" rel="noopener">How to counter the forces that malform your soul</a> <span class="len">(3 min — a taste of Session 03)</span></span></div>
+            <div class="send"><span class="when">Wed 12 Aug</span><span class="what"><a href="https://youtu.be/i63k6TMEs5I" target="_blank" rel="noopener">The Fasting Practice 02: To Grow in Holiness</a> <span class="len">(29 min — before Thursday's fast; we break it together over dinner)</span></span></div>
+          </div>
+          <div class="encourage">
+            <p>You are already being discipled — by your phone, your schedule, your street. The question is never <em>whether</em> we're being formed, only <em>by what</em>. Naming the forces honestly is the first act of freedom.</p>
+            <p class="who">Fortnight two</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- SESSION 3 -->
+      <details class="session meal" id="s3" data-start="2026-08-13" data-end="2026-08-26">
+        <summary>
+          <span class="hint">+</span>
+          <span class="date">Fortnight 3 &middot; Thu 13 August<span class="now-tag">THIS FORTNIGHT</span></span>
+          <div class="session-title">03 &middot; Formation, Part 2</div>
+          <div class="badges"><span class="badge fast">FAST DAY</span><span class="badge dinner">DINNER 6:45 PM — we break the fast together</span></div>
+        </summary>
+        <div class="session-body">
+          <p>Most of us long to become more like Jesus but feel stuck. Transformation needs a training program — a reliable pathway. This session shows how we counter-form against the world's patterns by taking on the Way of Jesus deliberately.</p>
+          <h3>If you miss the night</h3>
+          <p><a href="https://youtu.be/q3gKLqPPLmo" target="_blank" rel="noopener">Session 03: Formation, Part 2</a> <span class="len">(26 min)</span></p>
+          <h3>Verses for the fortnight</h3>
+          <ul class="verses">
+            <li><b>Galatians 4:19</b> — until Christ is formed in you.</li>
+            <li><b>Ephesians 4:22–24</b> — put off the old self; put on the new.</li>
+            <li><b>Philippians 2:12–13</b> — work out your salvation, for God is at work in you.</li>
+          </ul>
+          <h3>The practice</h3>
+          <p class="practice">Swap one old habit for a new spiritual discipline this fortnight (Session 03 in your Guide). Small and sustainable beats heroic and abandoned — name your swap out loud before we close Thursday night.</p>
+          <h3>Coming to the group chat</h3>
+          <div class="sends">
+            <div class="send"><span class="when">Mon 17 Aug</span><span class="what"><a href="https://youtu.be/znBtQX0__ak" target="_blank" rel="noopener">Tish Harrison Warren: why mundane moments matter</a> <span class="len">(3 min)</span></span></div>
+            <div class="send"><span class="when">Fri 21 Aug</span><span class="what"><a href="https://youtu.be/Xj2Wk5NVJJA" target="_blank" rel="noopener">Putting spiritual practices in the right place</a> <span class="len">(4 min)</span></span></div>
+            <div class="send"><span class="when">Mon 24 Aug</span><span class="what"><a href="https://youtu.be/2LLnAzmhEbA" target="_blank" rel="noopener">The details you may have missed from Jesus' life</a> <span class="len">(4 min — a taste of Session 04)</span></span></div>
+          </div>
+          <div class="encourage">
+            <p>Grace isn't opposed to effort; it's opposed to <em>earning</em>. Your habit swap this fortnight isn't about proving anything to God — it's about making room for him in a day that's already full.</p>
+            <p class="who">Fortnight three</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- SESSION 4 -->
+      <details class="session" id="s4" data-start="2026-08-27" data-end="2026-09-09">
+        <summary>
+          <span class="hint">+</span>
+          <span class="date">Fortnight 4 &middot; Thu 27 August<span class="now-tag">THIS FORTNIGHT</span></span>
+          <div class="session-title">04 &middot; The Practices</div>
+          <div class="badges"><span class="badge fast">FAST DAY — break at home at sundown</span></div>
+        </summary>
+        <div class="session-body">
+          <p>The practices are disciplines drawn from Jesus' own life that create space for the Spirit to change us from the inside out. We adopt not just his teaching but his lifestyle — and we start where God started: with a day of rest.</p>
+          <h3>If you miss the night</h3>
+          <p><a href="https://youtu.be/TO3PcWWgncE" target="_blank" rel="noopener">Session 04: The Practices</a> <span class="len">(26 min)</span></p>
+          <h3>Verses for the fortnight</h3>
+          <ul class="verses">
+            <li><b>Mark 1:35</b> — Jesus' habit of rising early to pray alone.</li>
+            <li><b>1 Timothy 4:7–8</b> — train yourself to be godly.</li>
+            <li><b>John 8:31–32</b> — hold to my teaching, and the truth will set you free.</li>
+          </ul>
+          <h3>The practice</h3>
+          <p class="practice">Begin the discipline of Sabbath. As a couple (kids very much included), plan and keep one full Sabbath before we meet again — a day to stop, rest, delight, and worship.</p>
+          <h3>Coming to the group chat</h3>
+          <div class="sends">
+            <div class="send"><span class="when">Mon 31 Aug</span><span class="what"><a href="https://youtu.be/6Yhu6WwJI3U" target="_blank" rel="noopener">Jane Willard on hearing God sing</a> <span class="len">(2 min — the fruit of a lifetime of practice)</span></span></div>
+            <div class="send"><span class="when">Fri 4 Sep</span><span class="what"><a href="https://youtu.be/-rAB6X3YUMs" target="_blank" rel="noopener">Sabbath Stories: Joe</a> <span class="len">(2 min — a real household starting out)</span></span></div>
+            <div class="send"><span class="when">Mon 7 Sep</span><span class="what"><a href="https://youtu.be/m1fKmoWqMhU" target="_blank" rel="noopener">Three of the most common responses to pain</a> <span class="len">(3 min — a taste of Session 05)</span></span></div>
+            <div class="send"><span class="when">Wed 9 Sep</span><span class="what"><a href="https://youtu.be/XHNOhEJa8Q0" target="_blank" rel="noopener">The Fasting Practice 03: To Amplify Our Prayers</a> <span class="len">(25 min — bring one prayer request the group can fast over)</span></span></div>
+          </div>
+          <div class="encourage">
+            <p>Sabbath will feel awkward the first time — that's normal. It isn't a rule to keep; it's a gift to unwrap. Protect one day, and watch what a week built around rest instead of exhaustion begins to do in your home.</p>
+            <p class="who">Fortnight four</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- SESSION 5 -->
+      <details class="session meal" id="s5" data-start="2026-09-10" data-end="2026-09-23">
+        <summary>
+          <span class="hint">+</span>
+          <span class="date">Fortnight 5 &middot; Thu 10 September<span class="now-tag">THIS FORTNIGHT</span></span>
+          <div class="session-title">05 &middot; Meeting God in Pain and Suffering</div>
+          <div class="badges"><span class="badge fast">FAST DAY</span><span class="badge dinner">DINNER 6:45 PM — we break the fast together</span></div>
+        </summary>
+        <div class="session-body">
+          <p>As we practise, the soul begins to surface pain it has carried a long time. We tend to deny it, detach from it, or drug it — but unhealed pain quietly sabotages transformation. God meets us in the pain, not around it. After months of sharing our stories, our group is ready for this one.</p>
+          <h3>If you miss the night</h3>
+          <p><a href="https://youtu.be/Lr9FzQ9GM1c" target="_blank" rel="noopener">Session 05: Meeting God in Pain and Suffering</a> <span class="len">(27 min)</span></p>
+          <h3>Verses for the fortnight</h3>
+          <ul class="verses">
+            <li><b>Psalm 34:18</b> — the Lord is close to the brokenhearted.</li>
+            <li><b>2 Corinthians 1:3–4</b> — the God of all comfort, who comforts us in our troubles.</li>
+            <li><b>Romans 5:3–5</b> — suffering produces perseverance, character, hope.</li>
+          </ul>
+          <h3>The practice</h3>
+          <p class="practice">Each day, notice and name your emotions in God's presence — no editing, no performing. The Psalms give you permission for the whole range.</p>
+          <h3>Coming to the group chat</h3>
+          <div class="sends">
+            <div class="send"><span class="when">Mon 14 Sep</span><span class="what"><a href="https://youtu.be/bhVBd22PCWc" target="_blank" rel="noopener">Hakeem Bradley on being real with God about pain</a> <span class="len">(3 min)</span></span></div>
+            <div class="send"><span class="when">Fri 18 Sep</span><span class="what"><a href="https://youtu.be/EOJYA8bTcjM" target="_blank" rel="noopener">Everyday Apprentice: Steering into pain and confusion</a> <span class="len">(3 min)</span></span></div>
+            <div class="send"><span class="when">Mon 21 Sep</span><span class="what"><a href="https://youtu.be/dOSLUirSocA" target="_blank" rel="noopener">The three dimensions of sin</a> <span class="len">(3 min — a taste of Session 06)</span></span></div>
+          </div>
+          <div class="encourage">
+            <p>What we shared in our testimony season wasn't wasted — it built the trust this fortnight needs. You don't have to bring God a tidied-up version of yourself. He is <em>close</em> to the brokenhearted, not impressed by the composed.</p>
+            <p class="who">Fortnight five</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- SESSION 6 -->
+      <details class="session" id="s6" data-start="2026-09-24" data-end="2026-10-07">
+        <summary>
+          <span class="hint">+</span>
+          <span class="date">Fortnight 6 &middot; Thu 24 September<span class="now-tag">THIS FORTNIGHT</span></span>
+          <div class="session-title">06 &middot; Healing from Sin</div>
+          <div class="badges"><span class="badge fast">FAST DAY — break at home at sundown</span></div>
+        </summary>
+        <div class="session-body">
+          <p>Sin has three dimensions — done by us, done to us, and done around us — and healing moves through layers over time. Our part is confession: bringing what's hidden into the light, where grace can reach it. (Heads-up: this is the longest video of the course, so we'll keep discussion tight.)</p>
+          <h3>If you miss the night</h3>
+          <p><a href="https://youtu.be/gCnOR_I1LMU" target="_blank" rel="noopener">Session 06: Healing from Sin</a> <span class="len">(35 min)</span></p>
+          <h3>Verses for the fortnight</h3>
+          <ul class="verses">
+            <li><b>Romans 8:1</b> — there is now <i>no condemnation</i> for those in Christ Jesus. Start here.</li>
+            <li><b>1 John 1:9</b> — if we confess, he is faithful and just to forgive.</li>
+            <li><b>James 5:16</b> — confess to each other and pray for each other, so that you may be healed.</li>
+          </ul>
+          <h3>The practice</h3>
+          <p class="practice">Confess and name your sin to someone you trust — your spouse first, and if you're willing, a mate within the group. Forgiveness is between you and God; healing tends to come when another person hears it.</p>
+          <h3>Coming to the group chat</h3>
+          <div class="sends">
+            <div class="send"><span class="when">Mon 28 Sep</span><span class="what"><a href="https://youtu.be/cWlpbZl8Yc8" target="_blank" rel="noopener">Jennie Allen on the beauty of confessing sin</a> <span class="len">(5 min)</span></span></div>
+            <div class="send"><span class="when">Fri 2 Oct</span><span class="what"><a href="https://youtu.be/dst1ETPadlc" target="_blank" rel="noopener">Creating a life without secrets</a> <span class="len">(5 min)</span></span></div>
+            <div class="send"><span class="when">Mon 5 Oct</span><span class="what"><a href="https://youtu.be/wT_5K_CtRPE" target="_blank" rel="noopener">What is a Rule of Life, and why does it matter?</a> <span class="len">(4 min — a taste of Session 07)</span></span></div>
+          </div>
+          <div class="encourage">
+            <p>Confession isn't God finding out — he already knows. It's <em>us</em> stepping into the light where shame loses its grip. What stays hidden stays heavy; what's named to a trusted friend starts to heal.</p>
+            <p class="who">Fortnight six</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- SESSION 7 -->
+      <details class="session" id="s7" data-start="2026-10-08" data-end="2026-10-21">
+        <summary>
+          <span class="hint">+</span>
+          <span class="date">Fortnight 7 &middot; Thu 8 October<span class="now-tag">THIS FORTNIGHT</span></span>
+          <div class="session-title">07 &middot; Crafting a Rule of Life</div>
+          <div class="badges"><span class="badge fast">FAST DAY — break at home at sundown</span></div>
+        </summary>
+        <div class="session-body">
+          <p>Transformation is possible — but it's not automatic. A Rule of Life is a trellis: a set of practices and relational rhythms that create space to be with Jesus, become like him, and do as he did. This is where the whole course lands in your actual calendar.</p>
+          <h3>If you miss the night</h3>
+          <p><a href="https://youtu.be/0N4Moh2edUo" target="_blank" rel="noopener">Session 07: Crafting a Rule of Life</a> <span class="len">(26 min)</span></p>
+          <h3>Verses for the fortnight</h3>
+          <ul class="verses">
+            <li><b>John 15:1–8</b> — abide in the vine; the Rule is just the trellis.</li>
+            <li><b>Matthew 7:24–27</b> — the wise builder puts these words into practice.</li>
+            <li><b>Daniel 6:10</b> — a fixed rhythm of prayer, three times a day, whatever the cost.</li>
+          </ul>
+          <h3>The practice</h3>
+          <p class="practice">Draft your Rule of Life — as a couple where you can — using the free builder: <a href="https://www.practicingtheway.org/" target="_blank" rel="noopener">Rule of Life Builder</a>. Daily, weekly, monthly rhythms. Bring it to our closing dinner on 22 October; every couple will share theirs.</p>
+          <h3>Coming to the group chat</h3>
+          <div class="sends">
+            <div class="send"><span class="when">Mon 12 Oct</span><span class="what"><a href="https://youtu.be/mATcuo2GmLU" target="_blank" rel="noopener">Andy Crouch on the wrong way to start your day</a> <span class="len">(3 min)</span></span></div>
+            <div class="send"><span class="when">Fri 16 Oct</span><span class="what">Nudge: have you drafted your Rule yet? <a href="https://www.practicingtheway.org/" target="_blank" rel="noopener">Rule of Life Builder</a></span></div>
+            <div class="send"><span class="when">Mon 19 Oct</span><span class="what"><a href="https://youtu.be/tG0R3leo7Fw" target="_blank" rel="noopener">Four types of community we all need</a> <span class="len">(3 min — a taste of our final session)</span></span></div>
+            <div class="send"><span class="when">Wed 21 Oct</span><span class="what"><a href="https://youtu.be/LhPtoE2KEKE" target="_blank" rel="noopener">The Fasting Practice 04: To Stand with the Poor</a> <span class="len">(28 min — our last fast day, broken together at Thursday's feast)</span></span></div>
+          </div>
+          <div class="encourage">
+            <p>A Rule of Life isn't legalism — it's <em>architecture</em>. Nobody drifts into depth. Build modestly, build with your spouse, and build something you can still be keeping in five years.</p>
+            <p class="who">Fortnight seven</p>
+          </div>
+        </div>
+      </details>
+
+      <!-- SESSION 8 -->
+      <details class="session meal" id="s8" data-start="2026-10-22" data-end="2026-11-05">
+        <summary>
+          <span class="hint">+</span>
+          <span class="date">Fortnight 8 &middot; Thu 22 October<span class="now-tag">THIS FORTNIGHT</span></span>
+          <div class="session-title">08 &middot; Life Together</div>
+          <div class="badges"><span class="badge fast">FAST DAY</span><span class="badge dinner">CLOSING FEAST 6:45 PM</span></div>
+        </summary>
+        <div class="session-body">
+          <p>Formation was never a solo project. Our final session looks at the kinds of community we all need — and then we do it: we break our last fast with a proper feast, each couple shares their Rule of Life and one way these sixteen weeks have changed them, and we choose what our group takes on next.</p>
+          <h3>If you miss the night</h3>
+          <p><a href="https://youtu.be/uMUnlq08BWw" target="_blank" rel="noopener">Session 08: Life Together</a> <span class="len">(27 min)</span> — but please don't miss this one.</p>
+          <h3>Verses for the fortnight</h3>
+          <ul class="verses">
+            <li><b>Acts 2:42–47</b> — the devoted, shared life of the first church.</li>
+            <li><b>Hebrews 10:24–25</b> — spur one another on toward love and good deeds.</li>
+            <li><b>Ecclesiastes 4:12</b> — a cord of three strands is not quickly broken.</li>
+          </ul>
+          <h3>The practice</h3>
+          <p class="practice">Keep your Rule of Life going — and retake the <a href="https://www.practicingtheway.org/reflection" target="_blank" rel="noopener">Spiritual Health Reflection</a> in the week after we finish. Compare it with your July results and bring one observation to our next gathering.</p>
+          <h3>Coming to the group chat</h3>
+          <div class="sends">
+            <div class="send"><span class="when">Mon 26 Oct</span><span class="what"><a href="https://youtu.be/Q3noWP_zKXc" target="_blank" rel="noopener">Dr. Charlie Dates on what keeps him grounded</a> <span class="len">(3 min)</span></span></div>
+            <div class="send"><span class="when">Fri 30 Oct</span><span class="what">Retake the <a href="https://www.practicingtheway.org/reflection" target="_blank" rel="noopener">Spiritual Health Reflection</a> and see what four months of practice has done.</span></div>
+          </div>
+          <div class="encourage">
+            <p>Sixteen weeks ago we started with a question — <em>will you apprentice under Jesus?</em> The course ends; the apprenticeship doesn't. Whatever practice we choose next, we walk it the way we walked this one: together, at the same table.</p>
+            <p class="who">Fortnight eight</p>
+          </div>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <section class="deeper">
+    <div class="eyebrow">Want more?</div>
+    <h2>Going deeper (all optional)</h2>
+    <ul>
+      <li><b>The Rule of Life podcast</b> — John Mark Comer and guests unpacking each practice in depth. On <a href="https://www.youtube.com/@practicingtheway" target="_blank" rel="noopener">the YouTube channel</a> and every podcast app.</li>
+      <li><b>The nine Practices</b> — Sabbath, Prayer, Fasting, Solitude, Generosity, Scripture, Community, Service, and Witness each have a free four-session series. At our closing feast we'll vote on which one our group does next.</li>
+      <li><b>The Stories playlist</b> — dozens of 2–8 minute testimonies of ordinary people living this stuff out, on the same channel.</li>
+      <li><b>Everything else</b> — the book, tools, and guides live at <a href="https://www.practicingtheway.org/" target="_blank" rel="noopener">practicingtheway.org</a> (all free).</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="verse">"Come to me, all you who are weary and burdened, and I will give you rest. Take my yoke upon you and learn from me."</p>
+    <p class="ref">Matthew 11:28–29</p>
+    <p class="small">Suncoast Church Home Group &middot; Practicing the Way, July–October 2026 &middot; Questions? Talk to Sean or Jen.</p>
+  </div>
+</footer>
+
+<script>
+  // Open the session for the current fortnight; dim past ones.
+  (function(){
+    var today = new Date(); today.setHours(0,0,0,0);
+    var all = document.querySelectorAll('details.session');
+    var found = false;
+    all.forEach(function(d){
+      var s = new Date(d.dataset.start + 'T00:00:00');
+      var e = new Date(d.dataset.end + 'T23:59:59');
+      if (today > e) { d.classList.add('past'); d.open = false; }
+      if (!found && today >= s && today <= e) {
+        d.classList.add('current'); d.open = true; found = true;
+      } else if (d.id !== 's1' || found) {
+        if (!d.classList.contains('current')) d.open = false;
+      }
+    });
+    // Before the course starts, leave Session 01 open as the default.
+    if (!found && today < new Date('2026-07-16T00:00:00')) {
+      document.getElementById('s1').open = true;
+    }
+  })();
+</script>
+
+</body>
+</html>
